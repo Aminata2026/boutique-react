@@ -10,7 +10,9 @@ export function Catalogue({ produits, onAjouter }: CatalogueProps) {
   if (produits.length === 0) {
     return <p>Aucun produit ne correspond à votre recherche.</p>;
   }
-
+  if (produits.length === 0) {
+  return <p>Aucun produit ne correspond à votre recherche.</p>;
+    }
   return (
     <div className="grille">
       {produits.map((produit) => (
