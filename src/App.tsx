@@ -4,10 +4,17 @@ import { catalogue } from "./catalogue";
 
 function App() {
   return (
-    <>
-      <Entete nombreArticles={0} />
+<>
+  <Entete nombreArticles={0} />
+  <main className="page">
+    <section>
       <Catalogue produits={catalogue} />
-    </>
+    </section>
+    <aside className="panier">
+      <h2>Mon panier</h2>
+    </aside>
+  </main>
+</>
   );
 }
 
