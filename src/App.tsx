@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Produit, LignePanier } from "./types.ts";
-import { ajouterAuPanier, nombreArticles } from "./panier.ts";
+import { Panier } from "./components/Panier";
+import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
 import { catalogue } from "./catalogue.ts";
 import { Entete } from "./components/Entete";
 import { Catalogue } from "./components/Catalogue";
@@ -11,7 +12,9 @@ function App() {
   function ajouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier, produit));
   }
-
+  function retirer(idProduit: number): void {
+  setPanier(retirerDuPanier(panier, idProduit));
+  }
   return (
     <>
       <Entete nombreArticles={nombreArticles(panier)} />
@@ -19,9 +22,7 @@ function App() {
         <section>
           <Catalogue produits={catalogue} onAjouter={ajouter} />
         </section>
-        <aside className="panier">
-          <h2>Mon panier</h2>
-        </aside>
+        <Panier ligne={panier} onRetirer={retirer} />
       </main>
     </>
   );
