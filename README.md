@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Boutique en React et TypeScript : catalogue, panier, recherche et filtre par catégorie.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des deux ateliers
+
+**Appels d'affichage :** dans l'atelier 1, j'écrivais 4 fois `afficherPanier()` ou `afficherCatalogue()`, et je passais aussi `afficherCatalogue` à 2 écouteurs. Dans l'atelier 2, je ne les écris plus : React réaffiche quand l'état change.
+
+**Fichiers identiques :** `types.ts`, `catalogue.ts`, `panier.ts` et `outils.ts`, car ils contiennent les données et la logique, sans toucher à la page.
+
+**Avantage de React :** l'écran se met à jour automatiquement.
+
+**Difficulté :** faire passer les fonctions en props d'un composant à l'autre.
